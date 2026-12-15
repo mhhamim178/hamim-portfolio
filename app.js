@@ -31,6 +31,41 @@ function render() {
 }
 function renderList(id,arr,template){byId(id).innerHTML=(arr||[]).map(template).join("");}
 function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+// LOAD MY INTERESTS
+async function loadInterests() {
+  const container = byId("interestsList");
+
+  if (!container || !supabase) return;
+
+  const { data, error } = await supabase
+    .from("interest_categories")
+    .select("*")
+    .order("id", { ascending: false });
+
+  if (error) {
+    container.textContent = "Unable to load interests.";
+    console.error(error);
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    container.innerHTML = "<p>No interests added yet.</p>";
+    return;
+  }
+
+  container.innerHTML = data.map(category => `
+    <a class="interest-card" href="interest.html?id=${category.id}">
+      <img src="${esc(category.image_url || "")}" alt="${esc(category.title)}">
+      <div>
+        <h3>${esc(category.title)}</h3>
+        <p>${esc(category.description || "")}</p>
+        <span>Explore More →</span>
+      </div>
+    </a>
+  `).join("");
+}
+
+loadInterests();
 render();
 byId("menuToggle").addEventListener("click",()=>byId("nav").classList.toggle("open"));
 document.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>byId("nav").classList.remove("open")));
