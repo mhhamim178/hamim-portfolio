@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hamim's personal portfolio — Civil Engineering student, learner and aspiring professional.">
+  <title>Hamim | Personal Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home">HAMIM<span>.</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <nav id="nav">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#education">Education</a>
+      <a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span><span id="role">Civil Engineering Student</span></p>
+        <p class="intro">Hello, I'm</p>
+        <h1 id="heroName">Mohammad Hidayatullah <span>Hamim.</span></h1>
+        <p class="hero-description" id="tagline">A curious learner building knowledge, practical skills and a meaningful future in Civil Engineering.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Explore my work <span>↗</span></a>
+          <a class="button button-ghost" id="cvLink" href="#" target="_blank" rel="noopener">View CV</a>
+        </div>
+        <div class="hero-meta"><span>📍 Bangladesh</span><span>✦ Learning every day</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="portrait-frame">
+          <div class="portrait-placeholder" id="portraitPlaceholder"><span>H</span></div>
+          <img id="profileImage" alt="Hamim's profile portrait" hidden>
+        </div>
+        <div class="floating-card"><span class="floating-icon">⌂</span><div><strong>Future Civil Engineer</strong><small>Learn · Design · Build</small></div></div>
+        <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="section-heading"><p class="eyebrow">A LITTLE INTRODUCTION</p><h2>About <span>me</span></h2></div>
+      <div class="about-grid">
+        <p class="about-lead" id="aboutText">I am a Civil Engineering student who enjoys studying, reading, learning new things and developing practical skills. I aim to become a skilled and honest professional and contribute positively to society.</p>
+        <div class="about-facts">
+          <div><small>Preferred name</small><strong id="preferredName">Hamim</strong></div>
+          <div><small>Department</small><strong id="department">Civil Engineering</strong></div>
+          <div><small>University</small><strong id="university">University of Information Technology & Sciences (UITS)</strong></div>
+          <div><small>Batch</small><strong id="batch">44 · Autumn</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section muted-section" id="education">
+      <div class="section-heading"><p class="eyebrow">MY LEARNING JOURNEY</p><h2>Education</h2></div>
+      <div class="timeline" id="educationList">
+        <article class="timeline-item"><span class="timeline-mark"></span><div><p class="timeline-date">University</p><h3>University of Information Technology & Sciences (UITS)</h3><p>Civil Engineering · 2nd year running</p></div></article>
+        <article class="timeline-item"><span class="timeline-mark"></span><div><p class="timeline-date">Previous education</p><h3>Darunnazat Siddikia Kamil Madrasah</h3><p>Completed SSC and HSC</p></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-heading"><p class="eyebrow">WHAT I'M DEVELOPING</p><h2>Skills & interests</h2></div>
+      <div class="skill-grid" id="skillsList">
+        <div class="skill-card"><span>01</span><h3>Learning & Research</h3><p>Exploring new ideas and building knowledge.</p></div>
+        <div class="skill-card"><span>02</span><h3>Engineering Fundamentals</h3><p>Developing a foundation in Civil Engineering.</p></div>
+        <div class="skill-card"><span>03</span><h3>Communication</h3><p>Practising clear and professional communication.</p></div>
+      </div>
+    </section>
+
+    <section class="section muted-section" id="projects">
+      <div class="section-heading"><p class="eyebrow">SELECTED WORK</p><h2>Projects & activities</h2></div>
+      <div class="project-grid" id="projectsList">
+        <article class="project-card project-empty"><span class="project-number">01</span><div><p class="project-type">PORTFOLIO</p><h3>Projects coming soon</h3><p>Add your academic projects, assignments and activities from the admin editor.</p></div></article>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="contact-panel">
+        <p class="eyebrow">LET'S CONNECT</p><h2>Have an opportunity<br>or an idea? <span>Let's talk.</span></h2>
+        <p id="contactText">I’m open to learning opportunities, collaboration and professional connections.</p>
+        <a class="button button-light" id="emailLink" href="mailto:">Get in touch ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#home">HAMIM<span>.</span></a><p>Designed to grow with my journey.</p><a href="admin.html" class="admin-link">Admin</a></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
