@@ -1,1 +1,57 @@
-.admin-body{background:#f5f7fb;min-height:100vh}.admin-wrap{max-width:900px;margin:60px auto;padding:0 22px 80px}.admin-title h1{font:800 2.6rem Manrope;margin:0 0 10px}.admin-title>p:last-child{color:#66748a}.admin-card{background:white;border:1px solid #e4e9f1;border-radius:12px;padding:28px;margin-top:22px}.admin-card h2{font:700 1.2rem Manrope;margin:0 0 18px}.admin-card p{color:#66748a;line-height:1.65}.admin-card label{display:block;font-size:.85rem;font-weight:600;margin:15px 0;color:#34435a}.admin-card input,.admin-card textarea{display:block;width:100%;margin-top:7px;border:1px solid #dce3ed;border-radius:7px;padding:12px;font:400 .9rem "DM Sans";color:#17243a;background:#fff}.admin-card textarea{resize:vertical}.admin-card input:focus,.admin-card textarea:focus{outline:2px solid #c9d9fa;border-color:#4779d4}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.code-input{font-family:monospace!important;font-size:.82rem!important}.editor-top{display:flex;justify-content:space-between;align-items:center}.status{font-weight:600}.status.error{color:#b42318}.status.success{color:#16845b}#loginForm{max-width:460px}.admin-card .button{border:0;cursor:pointer}.admin-card code{background:#f0f3f8;padding:3px 5px;border-radius:4px}@media(max-width:600px){.form-grid{grid-template-columns:1fr}.admin-wrap{margin-top:35px}.admin-title h1{font-size:2rem}}
+
+#interestsManager {
+  margin-top: 35px;
+  padding-top: 25px;
+  border-top: 1px solid #e4e9f1;
+}
+
+#interestsManager h2 {
+  font: 800 1.5rem Manrope, sans-serif;
+  color: #17243a;
+}
+
+#interestsManager h3 {
+  font: 700 1.05rem Manrope, sans-serif;
+  margin-top: 28px;
+  color: #17243a;
+}
+
+#interestsManager hr {
+  border: 0;
+  border-top: 1px solid #e4e9f1;
+  margin: 30px 0;
+}
+
+#interestsManager select {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  border: 1px solid #dce3ed;
+  border-radius: 7px;
+  padding: 12px;
+  font: 400 .9rem "DM Sans";
+  color: #17243a;
+  background: white;
+}
+
+.admin-interest-entry {
+  border: 1px solid #e4e9f1;
+  border-radius: 9px;
+  padding: 18px;
+  margin: 12px 0;
+  background: #f9fbff;
+}
+
+.admin-interest-entry h4 {
+  font: 700 1rem Manrope, sans-serif;
+  margin: 0 0 8px;
+}
+
+.admin-interest-entry p {
+  font-size: .88rem;
+  margin: 5px 0 12px;
+}
+
+.admin-interest-entry button {
+  margin-top: 10px;
+}
