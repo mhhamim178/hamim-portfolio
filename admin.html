@@ -1,23 +1,151 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Portfolio Admin | Hamim</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="admin.css"></head>
-<body class="admin-body"><header class="site-header"><a class="brand" href="index.html">HAMIM<span>.</span></a><a href="index.html">← View website</a></header>
-<main class="admin-wrap"><div class="admin-title"><p class="eyebrow">PRIVATE CONTENT MANAGER</p><h1>Portfolio editor</h1><p>Sign in to update the live portfolio. First connect Supabase using the setup guide.</p></div>
-<section class="admin-card" id="setupNotice"><h2>Connect your database first</h2><p>Open <code>supabase.js</code> and add your Supabase project URL and anon public key. Then run the SQL in <code>supabase-setup.sql</code>.</p></section>
-<section class="admin-card" id="loginCard"><h2>Admin login</h2><form id="loginForm"><label>Email<input type="email" id="loginEmail" required autocomplete="username"></label><label>Password<input type="password" id="loginPassword" required autocomplete="current-password"></label><button class="button button-primary" type="submit">Sign in</button></form><p class="status" id="loginStatus"></p></section>
-<section class="admin-card" id="editorCard" hidden><div class="editor-top"><h2>Edit your content</h2><button class="button button-ghost" id="logoutBtn">Sign out</button></div>
-<form id="editorForm">
-<div class="form-grid">
-<label>Full name<input id="fullName"></label><label>Preferred name<input id="preferredName"></label>
-<label>Professional role<input id="role"></label><label>Department<input id="department"></label>
-<label>University<input id="university"></label><label>Batch<input id="batch"></label>
-<label>Profile image URL<input id="profileImage" type="url" placeholder="https://..."></label><label>CV URL<input id="cvUrl" type="url" placeholder="https://..."></label>
-<label>Email<input id="email" type="email"></label>
-</div>
-<label>Hero tagline<textarea id="tagline" rows="2"></textarea></label>
-<label>About me<textarea id="about" rows="4"></textarea></label>
-<label>Education (JSON)<textarea id="education" rows="6" class="code-input"></textarea></label>
-<label>Skills (JSON)<textarea id="skills" rows="6" class="code-input"></textarea></label>
-<label>Projects (JSON)<textarea id="projects" rows="8" class="code-input"></textarea></label>
-<label>Contact message<textarea id="contactText" rows="2"></textarea></label>
-<button class="button button-primary" type="submit">Save changes to live website</button><p class="status" id="saveStatus"></p>
-</form></section>
-</main><script type="module" src="admin.js"></script></body></html>
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Admin | Hamim</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <img src="favicon-512(1).png" alt="Hamim Logo" class="brand-logo">
+  </a>
+  <a href="index.html">← View website</a>
+</header>
+
+<main class="admin-wrap">
+
+  <div class="admin-title">
+    <p class="eyebrow">PRIVATE CONTENT MANAGER</p>
+    <h1>Portfolio editor</h1>
+    <p>Manage your portfolio and personal interests.</p>
+  </div>
+
+  <section class="admin-card" id="setupNotice">
+    <h2>Connect your database first</h2>
+    <p>Configure Supabase in supabase.js.</p>
+  </section>
+
+  <section class="admin-card" id="loginCard">
+    <h2>Admin login</h2>
+    <form id="loginForm">
+      <label>Email
+        <input type="email" id="loginEmail" required>
+      </label>
+      <label>Password
+        <input type="password" id="loginPassword" required>
+      </label>
+      <button class="button button-primary" type="submit">Sign in</button>
+    </form>
+    <p class="status" id="loginStatus"></p>
+  </section>
+
+  <section class="admin-card" id="editorCard" hidden>
+
+    <div class="editor-top">
+      <h2>Edit your content</h2>
+      <button class="button button-ghost" id="logoutBtn">Sign out</button>
+    </div>
+
+    <form id="editorForm">
+      <div class="form-grid">
+        <label>Full name<input id="fullName"></label>
+        <label>Preferred name<input id="preferredName"></label>
+        <label>Professional role<input id="role"></label>
+        <label>Department<input id="department"></label>
+        <label>University<input id="university"></label>
+        <label>Batch<input id="batch"></label>
+        <label>Profile image URL<input id="profileImage" type="url"></label>
+        <label>CV URL<input id="cvUrl" type="url"></label>
+        <label>Email<input id="email" type="email"></label>
+      </div>
+
+      <label>Hero tagline<textarea id="tagline" rows="2"></textarea></label>
+      <label>About me<textarea id="about" rows="4"></textarea></label>
+      <label>Education (JSON)<textarea id="education" rows="6" class="code-input"></textarea></label>
+      <label>Skills (JSON)<textarea id="skills" rows="6" class="code-input"></textarea></label>
+      <label>Projects (JSON)<textarea id="projects" rows="8" class="code-input"></textarea></label>
+      <label>Contact message<textarea id="contactText" rows="2"></textarea></label>
+
+      <button class="button button-primary" type="submit">Save changes to live website</button>
+      <p class="status" id="saveStatus"></p>
+    </form>
+
+    <hr>
+
+    <!-- MY INTERESTS MANAGER -->
+
+    <section id="interestsManager">
+      <h2>My Interests Manager</h2>
+      <p>Add and manage your interests, books and other favourite things.</p>
+
+      <h3>Add New Category</h3>
+
+      <form id="categoryForm">
+        <label>Category name
+          <input id="categoryTitle" placeholder="Example: Books" required>
+        </label>
+
+        <label>Short description
+          <textarea id="categoryDescription" rows="3" placeholder="Why do you like this category?"></textarea>
+        </label>
+
+        <label>Category image URL
+          <input id="categoryImage" type="url" placeholder="https://...">
+        </label>
+
+        <button class="button button-primary" type="submit">Add Category</button>
+        <p class="status" id="categoryStatus"></p>
+      </form>
+
+      <hr>
+
+      <h3>Add Content to a Category</h3>
+
+      <form id="itemForm">
+        <label>Select Category
+          <select id="itemCategory" required>
+            <option value="">Select a category</option>
+          </select>
+        </label>
+
+        <label>Title
+          <input id="itemTitle" placeholder="Example: The Alchemist" required>
+        </label>
+
+        <label>Description
+          <textarea id="itemDescription" rows="4" placeholder="Write about this book or item"></textarea>
+        </label>
+
+        <label>Image URL
+          <input id="itemImage" type="url" placeholder="https://...">
+        </label>
+
+        <button class="button button-primary" type="submit">Add Content</button>
+        <p class="status" id="itemStatus"></p>
+      </form>
+
+      <hr>
+
+      <h3>Your Categories</h3>
+      <div id="categoryList">
+        <p>Loading categories...</p>
+      </div>
+
+      <h3>Your Content</h3>
+      <div id="interestItemList">
+        <p>Loading content...</p>
+      </div>
+
+    </section>
+
+  </section>
+</main>
+
+<script type="module" src="admin.js"></script>
+</body>
+</html>
